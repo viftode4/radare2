@@ -585,7 +585,16 @@ grub_xfs_iterate_dir(grub_fshelp_node_t dir,
 					}
 					continue;
 				}
-				entries = (grub_be_to_cpu32 (tail->leaf_count) - grub_be_to_cpu32 (tail->leaf_stale));
+				/* Only the single block format ends with a leaf tail, data
+				blocks of larger directories run up to the end of the block
+				and free space is marked with free entries.  */
+				if (!memcmp (dirblock, "XD2B", 4)) {
+					entries = (grub_be_to_cpu32 (tail->leaf_count) - grub_be_to_cpu32 (tail->leaf_stale));
+				} else if (!memcmp (dirblock, "XD2D", 4)) {
+					entries = -1;
+				} else {
+					continue;
+				}
 
 				/* Iterate over all entries within this block.  */
 				while (pos < (dirblk_size - (int)sizeof (struct grub_xfs_dir2_entry))) {
