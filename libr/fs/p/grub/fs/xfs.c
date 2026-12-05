@@ -169,7 +169,7 @@ struct grub_xfs_data {
 	((grub_uint64_t) (grub_be_to_cpu32 (exts[ex][1]) &(0x1ff)) << 43 | (grub_uint64_t)grub_be_to_cpu32 (exts[ex][2]) << 11 | grub_be_to_cpu32 (exts[ex][3]) >> 21)
 
 #define GRUB_XFS_EXTENT_SIZE(exts, ex) \
-	(grub_be_to_cpu32 (exts[ex][3]) &((1 << 20) - 1))
+	(grub_be_to_cpu32 (exts[ex][3]) & ((1 << 21) - 1))
 
 #define GRUB_XFS_ROUND_TO_DIRENT(pos) ((((pos) + 8 - 1) / 8) * 8)
 #define GRUB_XFS_NEXT_DIRENT(pos, len) \
